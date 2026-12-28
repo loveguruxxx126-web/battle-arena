@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090e">
+<title>BATTLE ARENA | Esports</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#09090e;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #292933;
+}
+.logo{font-size:22px;font-weight:900;color:#ff303b}
+nav a{color:white;text-decoration:none;margin-left:12px;font-size:12px}
+.hero{
+  padding:65px 22px;
+  background:linear-gradient(135deg,#410b12,#09090e 75%);
+}
+.hero h1{font-size:43px;font-weight:900}
+.hero h1 span{color:#ff303b}
+.hero p{color:#bbb;margin:15px 0;line-height:1.6}
+.btn{
+  display:inline-block;background:#e92335;color:white;
+  border:0;padding:14px 22px;border-radius:9px;
+  font-weight:bold;text-decoration:none;cursor:pointer;
+}
+section{padding:35px 18px}
+h2{font-size:25px;margin-bottom:20px}
+.cards{display:grid;gap:16px}
+.card{
+  background:#171720;padding:20px;
+  border:1px solid #33333d;border-radius:15px;
+}
+.tag{color:#ff5964;font-size:12px;font-weight:bold}
+.card h3{margin:15px 0}
+.stats{display:flex;justify-content:space-between;margin:20px 0}
+.stats small{color:#aaa;display:block;margin-bottom:6px}
+.prize{color:#45e58a;font-size:21px;font-weight:bold}
+.entry{font-size:21px;font-weight:bold}
+.social{
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:20px
+}
+.social a{
+  color:white;background:#242431;
+  padding:12px;border-radius:9px;
+  text-decoration:none;font-size:13px
+}
+footer{
+  text-align:center;padding:30px;
+  color:#aaa;border-top:1px solid #292933;
+}
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000c;align-items:center;
+  justify-content:center;padding:20px;
+}
+.modal-content{
+  background:#191923;padding:24px;
+  border-radius:15px;width:100%;max-width:400px
+}
+input{
+  width:100%;padding:13px;margin:10px 0;
+  background:#09090e;color:white;
+  border:1px solid #444;border-radius:8px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BATTLE ARENA</div>
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#matches">MATCHES</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <p class="tag">THE ULTIMATE ESPORTS ARENA</p>
+  <h1>PLAY HARD.<br><span>WIN BIG.</span></h1>
+  <p>Join tournaments, compete with players
+  and prove your gaming skills.</p>
+  <a class="btn" href="#matches">JOIN TOURNAMENT</a>
+</section>
+
+<section id="matches">
+  <h2>🔥 Upcoming Tournaments</h2>
+  <div class="cards" id="tournaments"></div>
+</section>
+
+<section>
+  <h2>🏆 Why Choose Us?</h2>
+  <div class="card">
+    <h3>⚡ Competitive Matches</h3>
+    <p>Exciting Solo, Duo and Squad tournaments.</p>
+  </div>
+  <br>
+  <div class="card">
+    <h3>🔐 Verified Registration</h3>
+    <p>Secure registration and match information.</p>
+  </div>
+  <br>
+  <div class="card">
+    <h3>🏆 Leaderboard</h3>
+    <p>Track tournament results and rankings.</p>
+  </div>
+</section>
+
+<section>
+  <h2>📱 Follow Our Community</h2>
+  <div class="social">
+    <a href="YOUR_FACEBOOK_LINK">Facebook</a>
+    <a href="YOUR_WHATSAPP_LINK">WhatsApp</a>
+    <a href="YOUR_YOUTUBE_LINK">YouTube</a>
+    <a href="YOUR_INSTAGRAM_LINK">Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <h3 style="color:#ff303b">BATTLE ARENA</h3>
+  <p style="margin-top:12px">
+    Independent gaming tournament platform.
+  </p>
+  <p style="margin-top:10px">© 2026 All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="registerModal">
+  <div class="modal-content">
+    <h2>Register Tournament</h2>
+    <p id="selectedTournament"></p>
+    <input id="playerName" placeholder="Your Name">
+    <input id="gameUID" placeholder="Free Fire Player UID">
+    <button class="btn" onclick="submitDemo()">Continue</button>
+    <button class="btn" style="background:#444;margin-top:10px"
+      onclick="closeModal()">Close</button>
+    <p id="notice" style="margin-top:15px;color:#ff5964"></p>
+  </div>
+</div>
+
+<script>
+const matches = [
+ {name:"Solo Battle",mode:"SOLO",fee:0,prize:200,slots:48},
+ {name:"Duo Challenge",mode:"DUO",fee:0,prize:500,slots:24},
+ {name:"Squad Championship",mode:"SQUAD",fee:0,prize:1500,slots:12}
+];
+
+const container=document.getElementById("tournaments");
+
+matches.forEach((m,i)=>{
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML=`
+  <span class="tag">${m.mode}</span>
+  <h3>${m.name}</h3>
+  <div class="stats">
+    <div><small>Entry Fee</small>
+    <div class="entry">₹${m.fee}</div></div>
+    <div><small>Prize Pool</small>
+    <div class="prize">₹${m.prize}</div></div>
+  </div>
+  <p style="color:#aaa">${m.slots} Slots Available</p>
+  <button class="btn" style="width:100%;margin-top:20px"
+  onclick="openModal(${i})">Register Now</button>
+ `;
+ container.appendChild(card);
+});
+
+let selected=0;
+
+function openModal(i){
+ selected=i;
+ document.getElementById("selectedTournament").textContent=
+ matches[i].name;
+ document.getElementById("registerModal").style.display="flex";
+}
+
+function closeModal(){
+ document.getElementById("registerModal").style.display="none";
+}
+
+function submitDemo(){
+ const name=document.getElementById("playerName").value.trim();
+ const uid=document.getElementById("gameUID").value.trim();
+
+ if(!name || !uid){
+  document.getElementById("notice").textContent=
+  "Please enter your name and player UID.";
+  return;
+ }
+
+ document.getElementById("notice").textContent=
+ "Demo only: Registration backend is not connected yet.";
+}
+</script>
+
+</body>
+</html>
